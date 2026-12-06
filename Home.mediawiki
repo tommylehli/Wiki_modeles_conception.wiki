@@ -16,3 +16,7 @@ La première idée que nous avons généralement, lorsqu'on veut modifier le com
 Une des solutions pour contourner ce problème serait l'agrégation ou la composition. Cela remplacerait l'héritage, puisqu'ils fonctionnent à peu près de la même façon. Avec cela, il est facile de remplacer l'objet référencé par un autre, ce qui modifie le comportement du conteneur au moment de l'exécution. 
 
 ''L'agrégation'' et la ''composition'' sont des bases importantes dans le décorateur. Elles permettent à l'objet d'utiliser le comportement de plusieurs classes, mais également de posséder des références à de nombreux objets et de leur déléguer des tâches.
+
+<img width="1080" height="502" alt="dfbd918a-3708-4ed1-9a00-ad25606203bd" src="https://github.com/user-attachments/assets/eea8731b-58f6-40fb-a5c6-a52e66a59f54" />
+
+
