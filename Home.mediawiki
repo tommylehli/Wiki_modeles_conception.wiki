@@ -1,9 +1,18 @@
-Welcome to the Wiki_Decorateur wiki!
+=1. Définition= 
+Le '''décorateur''' est un patron de conception structurel qui permet d’affecter dynamiquement de nouveaux comportements à des objets en les plaçant dans des emballeurs qui implémentent ces comportements.
 
-<inputbox>
-type=create
-width=100
-break=no
-buttonlabel=Create new article
-placeholder=Article title
-</inputbox>
+=2. Exposition du problème=
+Imaginez que vous travaillez sur une librairie qui permet aux programmes d’envoyer des notifications à leurs utilisateurs lorsque des événements importants se produisent. La version initiale de la librairie était basée sur la classe '''Notificateur''' qui n’avait que quelques attributs, un constructeur et une unique méthode '''"envoyer"'''.
+
+Dans un premier temps, certaines personnes recevront un mail, tandis que d’autres recevront un SMS, etc… Cependant, plusieurs individus voudront recevoir une notification sur plusieurs applications différentes, en simultané. 
+
+Voilà donc un problème à résoudre ! 
+
+Pour cela, l’une des premières solutions serait d’étendre la classe Notificateur et d’ajouter des méthodes de notification supplémentaires dans de nouvelles sous-classes. Malgré tout, cela ne résout pas le problème de la simultanéité. La deuxième idée serait donc de créer des sous-classes spéciales qui combinent plusieurs méthodes de notification dans une seule classe. Mais cette approche va non seulement gonfler le code de la librairie, mais aussi celui du client.
+
+3- Solution 
+La première idée que nous avons généralement, lorsqu'on veut modifier le comportement d'un objet, est d'étendre sa classe. Cependant, il faut faire attention aux inconvénients de l'héritage. Tout d'abord, l'héritage est statique. Nous ne pouvons pas modifier le comportement d'un objet au moment de l'exécution. Mais encore, avec l'héritage, les sous-classes ne peuvent avoir qu'un seul parent. 
+
+Une des solutions pour contourner ce problème serait l'agrégation ou la composition. Cela remplacerait l'héritage, puisqu'ils fonctionnent à peu près de la même façon. Avec cela, il est facile de remplacer l'objet référencé par un autre, ce qui modifie le comportement du conteneur au moment de l'exécution. 
+
+''L'agrégation'' et la ''composition'' sont des bases importantes dans le décorateur. Elles permettent à l'objet d'utiliser le comportement de plusieurs classes, mais également de posséder des références à de nombreux objets et de leur déléguer des tâches.
