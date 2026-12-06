@@ -20,4 +20,17 @@ Une des solutions pour contourner ce problème serait l'agrégation ou la compos
 
 <img width="1080" height="502" alt="dfbd918a-3708-4ed1-9a00-ad25606203bd" src="https://github.com/user-attachments/assets/eea8731b-58f6-40fb-a5c6-a52e66a59f54" />
 
+Le Décorateur est aussi appelé '''“emballeur”'''. Ce dernier est un objet qui peut être lié à un objet cible. Il possède le même ensemble de méthodes que la cible, et lui délègue les demandes qu'il reçoit. Avec cela, nous pouvons utiliser plusieurs emballeurs sur un seul objet et lui attribuer les comportements de plusieurs emballeurs en même temps. 
+
+=4. Structure générique/UML=
+<img width="540" height="495" alt="82d658a0-fde4-4148-b6c8-044c38585c39" src="https://github.com/user-attachments/assets/dbc26869-753f-4e38-88a3-0c9fbcc58010" />
+
+# Le composant déclare l'interface commune aux wrappers et aux objets encapsulés.
+# Un composant concret est une classe d'objets encapsulés. Il définit le comportement de base, qui peut être modifié par des décorateurs.
+# La classe Décorateur de base possède un champ permettant de référencer un objet encapsulé. Le type de ce champ doit être déclaré comme l'interface du composant afin qu'il puisse contenir à la fois des composants concrets et des décorateurs. Le décorateur de base délègue toutes les opérations à l'objet encapsulé.
+# Les décorateurs concrets définissent des comportements supplémentaires qui peuvent être ajoutés dynamiquement aux composants. Ils redéfinissent les méthodes du décorateur de base et exécutent leur comportement avant ou après l'appel de la méthode parente.
+# Le client peut envelopper les composants dans plusieurs couches de décorateurs, à condition qu'il fonctionne avec tous les objets via l'interface du composant.
+
+
+
 
