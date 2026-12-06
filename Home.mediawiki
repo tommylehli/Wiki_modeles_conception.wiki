@@ -1,0 +1,9 @@
+Welcome to the Wiki_Decorateur wiki!
+
+<inputbox>
+type=create
+width=100
+break=no
+buttonlabel=Create new article
+placeholder=Article title
+</inputbox>
