@@ -1,5 +1,5 @@
 __TOC__
-Sources utilisées: [[Source1|https://refactoring.guru/design-patterns/decorator]]
+Sources utilisées: [[Source 1|https://refactoring.guru/design-patterns/decorator]]
 
 =1. Définition= 
 Le '''décorateur''' est un patron de conception structurel qui permet d’affecter dynamiquement de nouveaux comportements à des objets en les plaçant dans des emballeurs qui implémentent ces comportements.
