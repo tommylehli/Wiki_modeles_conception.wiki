@@ -1,1 +1,2 @@
-Welcome to the Wiki_Decorateur wiki!
+Exposé sur les modèles de conception:
+
