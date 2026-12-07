@@ -8,7 +8,98 @@ Comment représenter et manipuler une structure arborescente de manière uniform
 La solution qu’on a est de passer par une interface commune (ou une classe abstraite) qui déclare l’opération à effectuer pour tout le monde, en s’appuyant sur la logique d’arbre et la récursivité. Un élément simple fait le travail directement de son côté. Un groupe (ou conteneur) parcourt simplement les sous-éléments qu’il contient et leur délègue l’appel les uns après les autres, en additionnant ou en regroupant les résultats. Comme ça, le code client n’a pas besoin de savoir s’il manipule un objet seul ou un groupe entier car il appelle la même méthode et l’arbre se débrouille. C’est d’ailleurs ce qui permet de comparer facilement la différence entre modifier 10 objets un par un et modifier les 10 objets en même temps via un seul groupe.
 
 =4. Structure générique / UML=
-1 - L’interface Composant (Component) déclare les opérations communes aux éléments simples et aux éléments complexes de l’arbre. 
-2 - La Feuille (Leaf) est un élément de base de l’arbre qui n’a pas de sous-éléments. C’est elle qui fait le vrai travail concret puisqu’elle n’a personne à qui le déléguer. 
-3 - Le Conteneur (Container / composite) est un élément qui a des sous-éléments (des feuilles ou d’autres conteneurs). Il ne connaît pas leurs classes concrètes et passe uniquement par l’interface du composant. 
-4 - Quand il reçoit une demande, le conteneur délègue le travail à ses sous-éléments, traite les résultats intermédiaires et renvoie le résultat final au client. 5 - Le Client passe par l’interface du composant pour tous les éléments, ce qui lui permet de manipuler pareil un élément seul ou un groupe.
+# L’interface '''Composant''' ''(Component)'' déclare les opérations communes aux éléments simples et aux éléments complexes de l’arbre. 
+# La '''Feuille''' ''(Leaf)'' est un élément de base de l’arbre qui n’a pas de sous-éléments. C’est elle qui fait le vrai travail concret puisqu’elle n’a personne à qui le déléguer. 
+# Le '''Conteneur''' ''(Container / composite)'' est un élément qui a des sous-éléments (des feuilles ou d’autres conteneurs). Il ne connaît pas leurs classes concrètes et passe uniquement par l’interface du composant. 
+# Quand il reçoit une demande, le '''conteneur''' délègue le travail à ses sous-éléments, traite les résultats intermédiaires et renvoie le résultat final au client. 
+# Le '''Client''' passe par l’interface du '''composant''' pour tous les éléments, ce qui lui permet de manipuler pareil un élément seul ou un groupe.
+<img width="349" height="384" alt="d7310ada-bb2b-480e-9141-f27807e354ed" src="https://github.com/user-attachments/assets/f5eabc32-86c3-43c5-b4e2-5667ae459793" />
+
+=5. Où l’appliquer=
+On peut l’appliquer lorsque : 
+*on doit implémenter une structure d’objets en arbre (éléments simples + conteneurs pouvant contenir d’autres conteneurs).
+*le code client doit traiter les éléments simples et les éléments complexes de façon uniforme sans se soucier de leurs classes concrètes.
+
+=6. Exemple précis d’implémentation=
+==Les étapes==
+# '''Interface commune''' ''(Graphic)'' : définit les opérations partagées par tous les éléments (move(x, y) et draw()).
+# '''Feuilles''' ''(Dot et Circle)'' : représentent les objets simples qui font le travail directement (Circle hérite de Dot et ajoute le rayon).
+# '''Composite''' ''(CompoundGraphic)'' : contient une liste de Graphic (feuilles ou autres groupes) et délègue récursivement move et draw à ses enfants.
+# '''Client''' ''(ImageEditor)'' : manipule les éléments simples et les groupes avec Graphic sans avoir à distinguer leurs classes concrètes.
+
+==Pseudo code==
+<pre>
+interface Graphic is
+    method move(x, y)
+    method draw()
+
+class Dot implements Graphic is
+    field x, y
+
+    constructor Dot(x, y) { ... }
+
+    method move(x, y) is
+        this.x += x, this.y += y
+
+    method draw() is
+        // Draw a dot at X and Y.
+
+class Circle extends Dot is
+    field radius
+
+    constructor Circle(x, y, radius) { ... }
+
+    method draw() is
+        // Draw a circle at X and Y with radius R.
+
+class CompoundGraphic implements Graphic is
+    field children: array of Graphic
+
+    method add(child: Graphic) is
+        // Add a child to the array of children.
+
+    method remove(child: Graphic) is
+        // Remove a child from the array of children.
+
+    method move(x, y) is
+        foreach (child in children) do
+            child.move(x, y)
+
+    method draw() is
+        // 1. For each child component:
+        //     - Draw the component.
+        //     - Update the bounding rectangle.
+        // 2. Draw a dashed rectangle using the bounding
+        // coordinates.
+
+class ImageEditor is
+    field all: CompoundGraphic
+
+    method load() is
+        all = new CompoundGraphic()
+        all.add(new Dot(1, 2))
+        all.add(new Circle(5, 3, 10))
+        // ...
+
+    method groupSelected(components: array of Graphic) is
+        group = new CompoundGraphic()
+        foreach (component in components) do
+            group.add(component)
+            all.remove(component)
+        all.add(group)
+        // All components will be drawn.
+        all.draw()
+</pre>
+
+=7. Avantages et Inconvénients=
+{| class="wikitable"
+! style="width:50%" | Avantages
+! style="width:50%" | Inconvénients
+|-
+|
+* On peut manipuler plus facilement des structures arborescentes complexes : on tire parti du polymorphisme et de la récursivité.
+* Principe d'ouverture/fermeture. On peut introduire de nouveaux types d'éléments dans l'application sans altérer le code existant, qui fonctionne désormais avec l'arborescence d'objets.
+|
+* Il peut s'avérer difficile de définir une interface commune pour des classes dont les fonctionnalités divergent trop. Dans certains cas, il faudrait trop généraliser l'interface du composant, ce qui la rendrait plus difficile à comprendre.
+|}
+
