@@ -1,3 +1,5 @@
+
+Sources utilisées: [[Source 1|https://refactoring.guru/design-patterns/composite]] | [[Source 2|https://youtu.be/oo9AsGqnisk?si=HrfWfHXxlnW6dhKt]]
 =1. Définition= 
 Le modèle de conception « Composite » est un modèle qui permet de regrouper des objets au sein de structures arborescentes, puis d'utiliser ces structures comme s'il s'agissait d'objets individuels.
 
