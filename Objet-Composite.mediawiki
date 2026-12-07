@@ -1,0 +1,14 @@
+=1. Définition= 
+Le modèle de conception « Composite » est un modèle qui permet de regrouper des objets au sein de structures arborescentes, puis d'utiliser ces structures comme s'il s'agissait d'objets individuels.
+
+=2. Exposition du problème=
+Comment représenter et manipuler une structure arborescente de manière uniforme, afin que le code client puisse traiter un élément individuel et un groupe d’éléments exactement de la même façon ? Par exemple, si on prend une commande avec des produits simples et des boîtes qui contiennent des produits ou d’autres boîtes imbriquées, tout forme une sorte d’arbre. Si on essaie de tout parcourir directement, on doit connaître à l’avance les classes exactes de chaque élément et le niveau d’imbrication, ce qui rend le code lourd et compliqué à gérer.
+
+=3. Solution=
+La solution qu’on a est de passer par une interface commune (ou une classe abstraite) qui déclare l’opération à effectuer pour tout le monde, en s’appuyant sur la logique d’arbre et la récursivité. Un élément simple fait le travail directement de son côté. Un groupe (ou conteneur) parcourt simplement les sous-éléments qu’il contient et leur délègue l’appel les uns après les autres, en additionnant ou en regroupant les résultats. Comme ça, le code client n’a pas besoin de savoir s’il manipule un objet seul ou un groupe entier car il appelle la même méthode et l’arbre se débrouille. C’est d’ailleurs ce qui permet de comparer facilement la différence entre modifier 10 objets un par un et modifier les 10 objets en même temps via un seul groupe.
+
+=4. Structure générique / UML=
+1 - L’interface Composant (Component) déclare les opérations communes aux éléments simples et aux éléments complexes de l’arbre. 
+2 - La Feuille (Leaf) est un élément de base de l’arbre qui n’a pas de sous-éléments. C’est elle qui fait le vrai travail concret puisqu’elle n’a personne à qui le déléguer. 
+3 - Le Conteneur (Container / composite) est un élément qui a des sous-éléments (des feuilles ou d’autres conteneurs). Il ne connaît pas leurs classes concrètes et passe uniquement par l’interface du composant. 
+4 - Quand il reçoit une demande, le conteneur délègue le travail à ses sous-éléments, traite les résultats intermédiaires et renvoie le résultat final au client. 5 - Le Client passe par l’interface du composant pour tous les éléments, ce qui lui permet de manipuler pareil un élément seul ou un groupe.
