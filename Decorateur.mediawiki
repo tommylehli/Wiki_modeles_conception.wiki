@@ -55,7 +55,8 @@ Le Décorateur est intéressant à utiliser lorsque nous avons besoin d'ajouter 
 **Retirer un emballeur spécifique de la pile est compliqué. 
 **Mettre en place un Décorateur dont le comportement ne varie pas en fonction de sa position dans la pile est difficile à implémenter. 
 
-
+----
+[[Home|<- Retour à la page d'accueil]]  |  [[Objet Composite|Retour à la page suivante ->]]
 
 
 
