@@ -46,14 +46,19 @@ Le Décorateur est intéressant à utiliser lorsque nous avons besoin d'ajouter 
 # Le code client doit être responsable de la création des Décorateurs et de leur agencement en fonction des besoins du client.
 
 =7. Avantages & Inconvénients=
-*Avantages : 
-**Pouvoir étendre le comportement d'un objet sans avoir recours à la création d'une nouvelle sous-classe
-**Pouvoir ajouter ou retirer dynamiquement des responsabilités à un objet au moment de l'exécution
-**Pouvoir combiner plusieurs comportements en emballant un objet dans plusieurs Décorateurs.
-**Pouvoir découper une classe monolithique qui implémente plusieurs comportements différents en plusieurs petits morceaux. (Principe de responsabilité unique)
-*Inconvénients : 
-**Retirer un emballeur spécifique de la pile est compliqué. 
-**Mettre en place un Décorateur dont le comportement ne varie pas en fonction de sa position dans la pile est difficile à implémenter. 
+{| class="wikitable"
+! style="width:50%" | Avantages
+! style="width:50%" | Inconvénients
+|-
+|
+*Pouvoir étendre le comportement d'un objet sans avoir recours à la création d'une nouvelle sous-classe
+*Pouvoir ajouter ou retirer dynamiquement des responsabilités à un objet au moment de l'exécution
+*Pouvoir combiner plusieurs comportements en emballant un objet dans plusieurs Décorateurs.
+*Pouvoir découper une classe monolithique qui implémente plusieurs comportements différents en plusieurs petits morceaux. (Principe de responsabilité unique)
+|
+*Retirer un emballeur spécifique de la pile est compliqué. 
+*Mettre en place un Décorateur dont le comportement ne varie pas en fonction de sa position dans la pile est difficile à implémenter. 
+|}
 
 ----
 [[Home|<- Retour à la page d'accueil]]  |  [[Objet Composite|Avance à la page suivante ->]]
