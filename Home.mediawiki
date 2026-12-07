@@ -1,5 +1,5 @@
 __NOTOC__
-=Wiki – R3.04 : Qualité de développement (APP)=
+=R3.04 : Qualité de développement - APP=
 Bienvenue sur notre wiki. 
 
 ==Design Pattern==
