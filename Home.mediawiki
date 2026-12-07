@@ -15,9 +15,19 @@ Retrouve ici des patrons de conception expliqués en détail :
 ! style="width:50%" | Rôle
 |-
 |
-ll
+Anna
 |
-ll
+Animatrice
+|-
+|
+Melissa
+|
+Scribe
+|-
+|
+Tommy
+|
+Gestionnaire de temps & Secrétaire
 |}
 ----
 [[Decorateur|Avance à la page suivante ->]]
