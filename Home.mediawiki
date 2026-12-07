@@ -1,6 +1,24 @@
-Exposé sur les modèles de conception:
+=Wiki – R3.04 : Qualité de développement (APP)=
+Bienvenue sur notre wiki. 
+
+==Design Pattern==
+Les '''patrons de conception''' ''(design patterns)'' sont des solutions classiques à des problèmes récurrents de la conception de logiciels. Chaque patron est une sorte de plan ou de schéma que vous pouvez personnaliser afin de résoudre un problème récurrent dans votre code.
+
+==Patrons de conception==
+Retrouve ici des patrons de conception expliqués en détail :
 * [[Decorateur]]
 * [[Objet Composite]]
+
+== Equipe & Organisation ==
+{| class="wikitable"
+! style="width:50%" | Membre de l'équipe
+! style="width:50%" | Rôle
+|-
+|
+ll
+|
+ll
+|}
 ----
 [[Decorateur|Avance à la page suivante ->]]
 
