@@ -31,5 +31,6 @@ Tommy
 Gestionnaire de temps & Secrétaire
 |}
 ----
-[[Decorateur|Avance à la page suivante ->]]
+[[Decorateur|Avance à la page suivante ->]] | [[Objet Composite|Avance à la page : Objet Composite ->]]
+
 
